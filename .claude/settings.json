@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run:*)",
+      "Bash(npm test:*)",
+      "Bash(npm ci)",
+      "Bash(npm ls:*)",
+      "Bash(npm audit)",
+      "Bash(npx tsc:*)",
+      "Bash(npx vitest:*)",
+      "Bash(npx vite build:*)",
+      "Bash(npx playwright test:*)",
+      "Bash(PW_CHANNEL=msedge npm run:*)",
+      "Bash(PW_CHANNEL=msedge npx playwright test:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": ["Read(./private/**)", "Bash(git add private:*)", "Bash(git add -f:*)"]
+  }
+}
