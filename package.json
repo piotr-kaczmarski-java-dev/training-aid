@@ -1,0 +1,42 @@
+{
+  "name": "training-aid",
+  "version": "0.1.0",
+  "description": "Offline-first PWA training log: strength sessions, rest timer, cardio calendar, AI-friendly export/import.",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm test && npm run build",
+    "icons": "node scripts/make-icons.mjs",
+    "e2e": "playwright test",
+    "screenshots": "SCREENSHOTS=1 playwright test screenshots"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/piotr-kaczmarski-java-dev/training-aid.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/piotr-kaczmarski-java-dev/training-aid/issues"
+  },
+  "homepage": "https://github.com/piotr-kaczmarski-java-dev/training-aid#readme",
+  "dependencies": {
+    "@preact/signals": "^2.12.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

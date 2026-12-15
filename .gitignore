@@ -1,0 +1,25 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Test artifacts
+test-results/
+playwright-report/
+coverage/
+
+# Personal data — NEVER commit (training logs, body weight, backups, AI chat exports)
+private/
+*.backup.json
+training-aid-backup-*.json
+training-diary-*.md
+
+# Local tooling
+.claude/settings.local.json
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
