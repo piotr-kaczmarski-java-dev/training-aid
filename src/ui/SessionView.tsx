@@ -124,7 +124,9 @@ function ExerciseCard({ ex, idx, def }: { ex: ExerciseLog; idx: number; def?: Ex
                     >
                       −
                     </button>
-                    <div class="input-wrap">
+                    <div
+                      class={`input-wrap ${ex.load === 'added' ? 'has-prefix' : ''} ${ex.load === 'bodyweight' ? 'has-prefix bw' : ''}`}
+                    >
                       {ex.load === 'added' && <span class="prefix">+</span>}
                       {ex.load === 'bodyweight' && <span class="prefix">{t('session.bw')}</span>}
                       <NumInput

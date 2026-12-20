@@ -38,3 +38,9 @@ keeps its own text while focused, accepts comma decimals, uses `inputmode="decim
 ### 2026-12-15 · Tooling (Windows) · **Use an installed browser for Playwright locally**
 `PW_CHANNEL=msedge` avoids downloading Chromium on the dev machine; CI installs Chromium. Watch out for shell
 commands that read stdin (`cat > file` without heredoc) — they hang until the tool timeout.
+
+### 2026-12-20 · UI · **`1fr` grid tracks don't shrink below an `<input>`'s intrinsic width**
+On a 360 px phone the weight box showed "7" for 7.5: `1fr` means `minmax(auto, 1fr)`, the input's built-in
+min width overflowed its track and got clipped, while the Pixel 7 (412 px) screenshots looked fine.
+→ Use `minmax(0, 1fr)` + `min-width: 0` around inputs; set-row inputs size their font with container query
+units (`cqi`). Check layout at 360 px and with a larger font, not only the default viewport.

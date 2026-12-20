@@ -392,8 +392,9 @@ textarea {
 }
 .set-row {
   display: grid;
-  grid-template-columns: 26px 1fr 76px 48px;
-  gap: 6px;
+  /* minmax(0, …): inputs have a large intrinsic min width that would otherwise overflow narrow phones. */
+  grid-template-columns: 24px minmax(0, 1fr) 64px 44px;
+  gap: 5px;
   align-items: center;
 }
 .set-row.done input {
@@ -419,8 +420,9 @@ textarea {
 }
 .weight-field {
   display: grid;
-  grid-template-columns: 40px 1fr 40px;
-  gap: 4px;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  gap: 3px;
+  min-width: 0;
 }
 .step {
   min-height: 44px;
@@ -434,6 +436,21 @@ textarea {
   position: relative;
   display: flex;
   align-items: center;
+  min-width: 0;
+}
+/* Lets the number shrink its font (cqi) when the box is narrow, e.g. on 360 px screens or large system font. */
+.set-row .input-wrap {
+  container-type: inline-size;
+}
+.set-row input.num {
+  font-size: min(1.05rem, 22cqi);
+  padding: 0 4px;
+}
+.set-row .input-wrap.has-prefix input.num {
+  padding-left: 15px;
+}
+.set-row .input-wrap.has-prefix.bw input.num {
+  padding-left: 30px;
 }
 .input-wrap .prefix,
 .input-wrap .suffix {
@@ -443,7 +460,7 @@ textarea {
   pointer-events: none;
 }
 .input-wrap .prefix {
-  left: 6px;
+  left: 5px;
 }
 .input-wrap .suffix {
   right: 8px;
@@ -464,8 +481,9 @@ input.num {
   text-align: left;
   padding: 0 10px;
 }
-.reps input.num {
-  padding: 0 20px 0 6px;
+.set-row .reps input.num {
+  padding: 0 16px 0 4px;
+  font-size: min(1.05rem, 28cqi);
 }
 .check {
   min-height: 44px;
