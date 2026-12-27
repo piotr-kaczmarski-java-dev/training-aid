@@ -1,6 +1,6 @@
 import type { AppData, ExerciseDef, LoadMode, Measure, Plan, SetTemplate, Settings } from './types';
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 /** Light 20 / Moderate 15 / Hard x3 pyramid. */
 export function pyramid(hardTarget: string, hardDefault: number, light = 20, mod = 15): SetTemplate[] {

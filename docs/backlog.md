@@ -22,6 +22,8 @@ Rough priority order. Move items to "Done" with the version when shipped.
 
 ## Done
 
+- [x] Technique link: English exercise name + YouTube search in the session and the exercise editor (schema v2:
+  optional `nameEn`, otherwise derived from common Polish names).
 - [x] v0.1 — plans (full body) with exercise editor, session logging with prefill (AI target → history →
   template), floating draggable rest timer, cardio calendar with weekly goal, history, AI export (Markdown) /
   import (JSON), backup/restore, PL/EN, offline PWA, CI + Pages deploy, unit + e2e tests.

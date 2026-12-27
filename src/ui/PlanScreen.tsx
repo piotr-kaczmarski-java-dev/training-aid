@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import { pyramid } from '../domain/seed';
+import { englishName } from '../domain/technique';
 import type { ExerciseDef, LoadMode, Measure, Tier } from '../domain/types';
 import { newId } from '../domain/util';
 import { t } from '../i18n';
@@ -17,6 +18,7 @@ import {
 } from '../store/actions';
 import { activePlan, data } from '../store/store';
 import { NumInput, Sheet, Toggle } from './common';
+import { TechniqueLink } from './TechniqueLink';
 
 export function PlanScreen() {
   const plan = activePlan.value;
@@ -174,7 +176,7 @@ export function PlanScreen() {
 function ExerciseEditor({ initial, onClose, onSave }: { initial: ExerciseDef; onClose: () => void; onSave: (e: ExerciseDef) => void }) {
   const [ex, setEx] = useState<ExerciseDef>(structuredClone(initial));
   const set = (patch: Partial<ExerciseDef>) => setEx({ ...ex, ...patch });
-  const str = (k: 'name' | 'group' | 'equipment' | 'notes') => ({
+  const str = (k: 'name' | 'nameEn' | 'group' | 'equipment' | 'notes') => ({
     value: ex[k] ?? '',
     onInput: (e: Event) => set({ [k]: (e.currentTarget as HTMLInputElement).value }),
   });
@@ -185,6 +187,11 @@ function ExerciseEditor({ initial, onClose, onSave }: { initial: ExerciseDef; on
         <span>{t('ex.name')}</span>
         <input type="text" {...str('name')} />
       </label>
+      <label class="field">
+        <span>{t('ex.nameEn')}</span>
+        <input type="text" placeholder={englishName({ name: ex.name })} {...str('nameEn')} />
+      </label>
+      <TechniqueLink ex={ex} />
       <div class="row-gap">
         <label class="field grow">
           <span>{t('ex.group')}</span>
@@ -276,7 +283,7 @@ function ExerciseEditor({ initial, onClose, onSave }: { initial: ExerciseDef; on
         <button class="btn ghost" onClick={onClose}>
           {t('common.cancel')}
         </button>
-        <button class="btn primary" disabled={!ex.name.trim()} onClick={() => onSave({ ...ex, name: ex.name.trim() })}>
+        <button class="btn primary" disabled={!ex.name.trim()} onClick={() => onSave({ ...ex, name: ex.name.trim(), nameEn: ex.nameEn?.trim() || undefined })}>
           {t('common.save')}
         </button>
       </div>

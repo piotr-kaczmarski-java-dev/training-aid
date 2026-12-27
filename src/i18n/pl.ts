@@ -104,6 +104,8 @@ export const pl: Record<MsgKey, string> = {
 
   'ex.new': 'Nowe ćwiczenie',
   'ex.name': 'Nazwa',
+  'ex.nameEn': 'Nazwa angielska (do YouTube)',
+  'ex.technique': 'Technika na YouTube: {name}',
   'ex.group': 'Partia',
   'ex.equipment': 'Sprzęt',
   'ex.rest': 'Przerwa (sekundy)',

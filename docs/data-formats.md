@@ -41,7 +41,7 @@ Markdown produced by **Data → Export diary for AI**. Sections:
 ## 3. Backup (device ↔ file)
 
 ```json
-{ "type": "training-aid/backup", "exportedAt": "ISO-8601", "data": { "schemaVersion": 1, "...": "AppData" } }
+{ "type": "training-aid/backup", "exportedAt": "ISO-8601", "data": { "schemaVersion": 2, "...": "AppData" } }
 ```
 
 Restore runs `migrate()` → older backups are upgraded; backups from a newer schema are refused with a message.

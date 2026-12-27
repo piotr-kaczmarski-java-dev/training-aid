@@ -380,6 +380,13 @@ textarea {
 .chev {
   color: var(--muted);
 }
+.technique-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  max-width: 100%;
+}
 .last-line {
   margin: 8px 0 0;
 }

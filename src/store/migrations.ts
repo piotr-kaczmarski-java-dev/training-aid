@@ -28,7 +28,8 @@ export function migrate(raw: unknown): AppData {
   };
   if (!out.plans.some((p) => p.id === out.activePlanId)) out.activePlanId = out.plans[0]!.id;
 
-  // Future: if (v < 2) { ...transform out... }
+  // v2 added the optional ExerciseDef.nameEn: nothing to transform, a missing value is derived from the name.
+  // Future: if (v < 3) { ...transform out... }
   return out;
 }
 

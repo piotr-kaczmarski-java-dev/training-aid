@@ -30,7 +30,7 @@ No backend. Everything is static files + browser storage. See ADRs 0001–0006.
 | Platform | `src/platform` | Feature-detected browser APIs; every call must fail silently. |
 | i18n | `src/i18n` | `t(key, params)`; `en.ts` defines keys, `pl.ts` is type-checked for completeness. |
 
-## Data model (persisted, `schemaVersion: 1`)
+## Data model (persisted, `schemaVersion: 2`)
 
 ```ts
 AppData {
@@ -48,6 +48,8 @@ AppData {
   generates new ids (the copy starts with clean history → by design, avoids cross-plan mixing).
 - **Load modes:** `added` (+kg on top of bar/handle — the owner's notation), `total`, `bodyweight`.
   Volume = Σ weight × reps of done rep-sets (for `added`, the added load).
+- **English name** (`nameEn`, optional): used for the YouTube technique link. When empty, `domain/technique.ts`
+  derives it from common Polish names, falling back to the exercise name.
 - **Measure:** `reps` or `time` (seconds; plank).
 
 ## Key flows

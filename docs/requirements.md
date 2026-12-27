@@ -30,6 +30,7 @@ through copy/paste.
 | F9 | No AI integration (no API calls) for now | ✅ by design |
 | F10 | History of sessions; backup/restore of all data (phone change) | ✅ |
 | F11 | Polish and English UI | ✅ |
+| F12 | Quick technique check: English exercise name with a link to YouTube search results | ✅ |
 
 ## Non-functional
 

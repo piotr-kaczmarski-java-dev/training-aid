@@ -103,6 +103,8 @@ export const en = {
 
   'ex.new': 'New exercise',
   'ex.name': 'Name',
+  'ex.nameEn': 'English name (for YouTube)',
+  'ex.technique': 'Technique on YouTube: {name}',
   'ex.group': 'Muscle group',
   'ex.equipment': 'Equipment',
   'ex.rest': 'Rest (seconds)',

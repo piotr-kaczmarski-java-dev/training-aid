@@ -42,6 +42,21 @@ test('log a workout: prefill, tick sets with rest timer, finish into history', a
   await expect(page.locator('section.exercise').first().getByLabel('Weight').first()).toHaveValue('7.5');
 });
 
+test('technique link: opens a YouTube search, English name is editable in the plan', async ({ page }) => {
+  await page.goto('./');
+  await nav(page, 'Plan');
+  await page.getByRole('button', { name: /^Barbell back squat/ }).click();
+  await page.getByLabel('English name (for YouTube)').fill('High bar squat');
+  await page.getByRole('button', { name: 'Save' }).click();
+
+  await nav(page, 'Workout');
+  await startWorkout(page);
+  const link = page.locator('section.exercise').first().getByRole('link', { name: /YouTube/ });
+  await expect(link).toContainText('High bar squat');
+  await expect(link).toHaveAttribute('href', /youtube\.com\/results\?search_query=High%20bar%20squat/);
+  await expect(link).toHaveAttribute('target', '_blank');
+});
+
 test('state survives a reload mid-session', async ({ page }) => {
   await startWorkout(page, 'B');
   const w = page.locator('section.exercise').first().getByLabel('Weight').first();

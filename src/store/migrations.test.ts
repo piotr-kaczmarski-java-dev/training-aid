@@ -12,6 +12,19 @@ describe('migrate', () => {
     expect(d.schemaVersion).toBe(SCHEMA_VERSION);
   });
 
+  it('upgrades v1 plans, which have no English names, unchanged', () => {
+    const v1 = { ...initialData(), schemaVersion: 1 };
+    const d = migrate(v1);
+    expect(d.schemaVersion).toBe(SCHEMA_VERSION);
+    expect(d.plans).toEqual(v1.plans);
+  });
+
+  it('keeps English names set by the user', () => {
+    const src = initialData();
+    src.plans[0]!.workouts[0]!.exercises[0]!.nameEn = 'Goblet squat';
+    expect(migrate(src).plans[0]!.workouts[0]!.exercises[0]!.nameEn).toBe('Goblet squat');
+  });
+
   it('repairs a dangling activePlanId', () => {
     const d = migrate({ ...initialData(), activePlanId: 'gone' });
     expect(d.activePlanId).toBe(d.plans[0]!.id);

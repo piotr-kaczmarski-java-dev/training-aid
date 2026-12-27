@@ -30,6 +30,8 @@ export interface ExerciseDef {
   /** Stable id, unique across the whole app. History and targets reference it. */
   id: string;
   name: string;
+  /** English name for finding technique videos; empty = derived from `name` (see technique.ts). */
+  nameEn?: string;
   group?: string;
   equipment?: string;
   restSec: number;

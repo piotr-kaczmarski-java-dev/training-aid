@@ -16,6 +16,7 @@ import {
 import { activePlan, data } from '../store/store';
 import { now } from '../store/timer';
 import { NumInput, Sheet, showToast } from './common';
+import { TechniqueLink } from './TechniqueLink';
 
 export function SessionView() {
   const s = data.value.activeSession!;
@@ -101,6 +102,7 @@ function ExerciseCard({ ex, idx, def }: { ex: ExerciseLog; idx: number; def?: Ex
 
       {expanded && (
         <>
+          <TechniqueLink ex={def ?? ex} />
           {last && (
             <p class="muted small last-line">
               {t('session.last', { sets: last.log.sets.map((x) => fmtSet(x, ex)).join(', ') })}
